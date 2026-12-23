@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+# NeuroTrace AI v5.3 — bidirectional typography and layout fix
+
 import os
 import re
 import tempfile
@@ -23,12 +25,54 @@ from mne.decoding import CSP
 st.set_page_config(page_title="NeuroTrace AI | Research", page_icon="", layout="wide")
 st.markdown("""
 <style>
+/* Global layout stays LTR; individual text runs choose direction from their content. */
+html, body, [data-testid="stAppViewContainer"], [data-testid="stSidebar"] {
+    direction: ltr;
+}
 .block-container{padding-top:1.15rem;max-width:1600px}
 [data-testid="stMetric"]{background:rgba(100,116,139,.09);padding:12px;border-radius:12px}
 .nt-panel{background:rgba(100,116,139,.07);border:1px solid rgba(128,128,128,.22);padding:16px;border-radius:14px}
 .nt-small{font-size:.88rem;line-height:1.65;color:var(--text-color)}
 .nt-muted{opacity:.75;font-size:.82rem}
 h1,h2,h3{letter-spacing:-.02em}
+
+/* Bidi-safe prose: Persian paragraphs flow RTL; English paragraphs flow LTR. */
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li,
+[data-testid="stMarkdownContainer"] blockquote,
+[data-testid="stCaptionContainer"],
+[data-testid="stAlert"] p,
+[data-testid="stExpander"] p,
+[data-testid="stTable"] td,
+[data-testid="stTable"] th {
+    direction: ltr;
+    unicode-bidi: plaintext;
+    text-align: start;
+    line-height: 1.85;
+}
+[data-testid="stMarkdownContainer"] h1,
+[data-testid="stMarkdownContainer"] h2,
+[data-testid="stMarkdownContainer"] h3,
+[data-testid="stMarkdownContainer"] h4 {
+    direction: ltr;
+    unicode-bidi: plaintext;
+    text-align: start;
+}
+/* Explicit direction helpers for mixed-language HTML blocks. */
+[dir="rtl"], .nt-rtl { direction: rtl !important; text-align: right !important; unicode-bidi: isolate; }
+[dir="ltr"], .nt-ltr { direction: ltr !important; text-align: left !important; unicode-bidi: isolate; }
+bdi { unicode-bidi: isolate; }
+/* Technical identifiers, code, paths and numeric output must remain LTR. */
+pre, code, kbd, samp,
+[data-testid="stCodeBlock"],
+[data-testid="stCode"] {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: isolate;
+}
+input, textarea, [data-baseweb="input"] input {
+    unicode-bidi: plaintext;
+}
 </style>
 """, unsafe_allow_html=True)
 
