@@ -520,6 +520,8 @@ with st.container():
         st.subheader("نقشه توپوگرافیک")
         st.write("این نقشه توزیع مکانی توان سیگنال را بر اساس موقعیت الکترودها نشان می‌دهد؛ رنگ‌ها به‌تنهایی به معنی فعال یا غیرفعال بودن یک ناحیه مغز نیستند.")
         topo = raw0.copy()
+        topo.rename_channels(lambda name: name.strip().upper().rstrip("."))
+        topo.set_montage("standard_1005", match_case=False, on_missing="ignore", verbose="ERROR")
         try:
             topo.set_montage("standard_1005", on_missing="ignore", verbose="ERROR")
             power, freqs = mne.time_frequency.psd_array_welch(
