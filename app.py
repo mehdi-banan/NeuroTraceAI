@@ -148,9 +148,19 @@ if not file_items:
         "نه خواندن افکار و نه تشخیص پزشکی."
     )
     start_cols = st.columns(3)
-    start_cols[0].markdown("**۱. فایل EDF**\\n\\nفایل خام ثبت EEG را دربر دارد.")
-    start_cols[1].markdown("**۲. پیش‌پردازش**\\n\\nانتخاب کانال، فیلتر و برش Epoch.")
-    start_cols[2].markdown("**۳. مدل و ارزیابی**\\n\\nCSP + LDA و آزمون LOSO.")
+    card_style = "background:rgba(100,116,139,.08);border:1px solid rgba(128,128,128,.22);border-radius:12px;padding:14px;min-height:118px;text-align:right;direction:rtl;unicode-bidi:plaintext;line-height:1.8;"
+    start_cols[0].markdown(
+        f'<div style="{card_style}"><strong>۱. فایل EEG</strong><br><br>فایل خام ثبت فعالیت الکتریکی مغز با پسوند <bdi dir="ltr">.edf</bdi>.</div>',
+        unsafe_allow_html=True,
+    )
+    start_cols[1].markdown(
+        f'<div style="{card_style}"><strong>۲. پیش‌پردازش</strong><br><br>انتخاب کانال‌ها، فیلترکردن سیگنال و تقسیم آن به قطعه‌های زمانی <bdi dir="ltr">(Epoch)</bdi>.</div>',
+        unsafe_allow_html=True,
+    )
+    start_cols[2].markdown(
+        f'<div style="{card_style}"><strong>۳. مدل و ارزیابی</strong><br><br>استخراج ویژگی با <bdi dir="ltr">CSP</bdi>، طبقه‌بندی با <bdi dir="ltr">LDA</bdi> و ارزیابی <bdi dir="ltr">LOSO</bdi>.</div>',
+        unsafe_allow_html=True,
+    )
     st.markdown("### نمونه شماتیک سیگنال EEG")
     st.caption("این شکل داده ساختگی و صرفاً آموزشی است؛ نتیجه‌ای از آزمودنی واقعی نیست.")
     demo_fs = 250
@@ -166,7 +176,7 @@ if not file_items:
     demo_ax.grid(alpha=.2)
     plot_to_app(demo_fig)
     st.markdown("### الگوی نام‌گذاری فایل‌ها")
-    st.code("S001R04.edf\\nS001R08.edf\\nS002R04.edf\\nS002R08.edf\\n...\\nS010R12.edf")
+    st.code("S001R04.edf\nS001R08.edf\nS002R04.edf\nS002R08.edf\n...\nS010R12.edf")
     st.info("S001 شناسه آزمودنی و R04 شناسه Run است. برای این پروژه، Runهای R04، R08 و R12 در تحلیل Motor Imagery استفاده می‌شوند.")
     st.stop()
 
