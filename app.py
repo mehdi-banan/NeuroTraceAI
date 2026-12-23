@@ -143,9 +143,13 @@ if not file_items:
     st.warning("برای شروع تحلیل، چند فایل EDF انتخاب یا بارگذاری کن. در همین حال می‌توانی از راهنمای مقدماتی زیر استفاده کنی.")
     st.markdown("## راهنمای شروع برای کاربران تازه‌کار")
     st.markdown(
-        "**EEG** ثبت اختلاف ولتاژهای کوچک از الکترودهای روی پوست سر است. "
-        "در این پروژه، هدف بررسی الگوهای EEG هنگام تصور حرکت مشت چپ و راست است؛ "
-        "نه خواندن افکار و نه تشخیص پزشکی."
+        """<div dir="rtl" style="text-align:right; direction:rtl; unicode-bidi:plaintext; line-height:2;">
+        <bdi dir="ltr"><strong>EEG</strong></bdi>
+        ثبت اختلاف ولتاژهای کوچک از الکترودهای روی پوست سر است. در این پروژه، هدف بررسی
+        الگوهای <bdi dir="ltr">EEG</bdi> هنگام تصور حرکت مشت چپ و راست است؛ نه خواندن افکار
+        و نه تشخیص پزشکی.
+        </div>""",
+        unsafe_allow_html=True,
     )
     start_cols = st.columns(3)
     card_style = "background:rgba(100,116,139,.08);border:1px solid rgba(128,128,128,.22);border-radius:12px;padding:14px;min-height:118px;text-align:right;direction:rtl;unicode-bidi:plaintext;line-height:1.8;"
